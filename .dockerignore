@@ -1,0 +1,48 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Docker files (usually not needed inside the container)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.ssh/
+
+# Dependencies (re-installed during the image build)
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs & caches
+dist/
+build/
+out/
+.next/
+.cache/
+*.egg-info/
+
+# Logs, tests & local temp files
+*.log
+npm-debug.log*
+coverage/
+.pytest_cache/
+.nyc_output/
+.DS_Store
+Thumbs.db
+
+# Documentation & IDE configs
+README.md
+docs/
+.vscode/
+.idea/
