@@ -1,15 +1,31 @@
 import { Router } from "express";
+import { pool } from "../db.js";
 
 const router = Router();
 
-const notes = [
-  { id: 1, title: "First", body: "I am going to Lagos" },
-  { id: 2, title: "Second", body: "Buy coffee at 8am" },
-  { id: 3, title: "Third", body: "Visit mum at weekend" },
-];
+router.get("/", async (req, res) => {
+  const { rows } = await pool.query(
+    "SELECT id, title, body FROM notes ORDER BY id ASC",
+  );
+  return res.status(200).json({ data: rows, count: rows.length });
+});
 
-router.get("/", (req, res) => {
-  return res.status(200).json({ data: notes, count: notes.length });
+router.post("/", async (req, res) => {
+  const { title, body } = req.body ?? {};
+  if (
+    typeof title !== "string" ||
+    !title.trim() ||
+    typeof body !== "string" ||
+    !body.trim()
+  ) {
+    return res.status(400).json({ error: "title and body are required" });
+  }
+
+  const { rows } = await pool.query(
+    "INSERT INTO notes (title, body) VALUES ($1, $2) RETURNING id, title, body",
+    [title.trim(), body.trim()],
+  );
+  return res.status(201).json({ data: rows[0] });
 });
 
 export default router;

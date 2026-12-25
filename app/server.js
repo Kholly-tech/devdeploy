@@ -1,9 +1,10 @@
 import express from "express";
 import "dotenv/config";
 import noteRoutes from "./routes/noteRoutes.js";
+import { initializeDatabase } from "./db.js";
 
 const app = express();
-const PORT = process.env.PORT || 5005;
+const PORT = Number(process.env.PORT ?? 5005);
 
 app.use(express.json());
 
@@ -17,6 +18,14 @@ app.get("/health", (req, res) => {
 
 app.use("/notes", noteRoutes);
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+async function start() {
+  await initializeDatabase();
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+  });
+}
+
+start().catch((error) => {
+  console.error("Failed to start the application:", error);
+  process.exit(1);
 });

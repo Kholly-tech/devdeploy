@@ -1,36 +1,43 @@
-# Devdeploy - Build the application container
+# Devdeploy - Notes API with PostgreSQL
 
-From the repository root, build the Docker image:
+## Run with Docker Compose
 
-```bash
-docker build -t devdeploy .
-```
-
-## Run the application container
-
-Start the container and publish port 5005:
+Copy the example environment file and set a private password in `.env`:
 
 ```bash
-docker run --name devdeploy-app --publish 8000:5005 devdeploy
+cp .env.example .env
 ```
 
-The API will be available at `http://localhost:8000`.
-
-To run the container in the background, add `--detach`:
+Start the app and database:
 
 ```bash
-docker run --detach --name devdeploy-app --publish 8000:5005 devdeploy
+docker compose up --build
 ```
 
-Check the container health endpoint:
+The `app` service builds the Node.js API from the `Dockerfile` and is available
+at `http://localhost:5005`. The `db` service runs PostgreSQL; the app connects
+to it by the Compose service name `db`. Postgres data is stored in the named
+`postgres_data` volume and survives stopping or recreating the containers.
+
+Create and list notes:
 
 ```bash
-curl http://localhost:8000/health
+curl -X POST http://localhost:5005/notes \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"First note","body":"Remember to save this"}'
+curl http://localhost:5005/notes
 ```
 
-## Stop and remove the container
+Stop and remove the containers while keeping the database volume:
 
 ```bash
-docker stop devdeploy-app
-docker rm devdeploy-app
+docker compose down
 ```
+
+Run `docker compose up --build` again to confirm saved notes remain. To also
+delete the database data, run `docker compose down --volumes`.
+
+The app reads database settings from environment variables (the Compose setup
+uses the `PG*` variables) and retries startup connections while Postgres
+becomes ready. Never commit `.env`; `.env.example` contains only placeholder
+credentials.
