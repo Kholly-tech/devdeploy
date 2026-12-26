@@ -1,22 +1,9 @@
-import express from "express";
 import "dotenv/config";
-import noteRoutes from "./routes/noteRoutes.js";
+import { createApp } from "./app.js";
 import { initializeDatabase } from "./db.js";
 
-const app = express();
+const app = createApp();
 const PORT = Number(process.env.PORT ?? 5005);
-
-app.use(express.json());
-
-app.get("/", (req, res) => {
-  res.send("Welcome to the API");
-});
-
-app.get("/health", (req, res) => {
-  res.status(200).json({ status: "Ok" });
-});
-
-app.use("/notes", noteRoutes);
 
 async function start() {
   await initializeDatabase();

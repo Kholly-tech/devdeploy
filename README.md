@@ -1,5 +1,20 @@
 # Devdeploy - Notes API with PostgreSQL
 
+[![CI](https://github.com/Kholly-tech/devdeploy/actions/workflows/ci.yml/badge.svg)](https://github.com/Kholly-tech/devdeploy/actions/workflows/ci.yml)
+
+## Run checks locally
+
+From the `app` directory, install dependencies and run the linter and tests:
+
+```bash
+npm ci
+npm run lint
+npm test
+```
+
+The Docker build runs these checks in a verification stage. Its final runtime
+stage includes only production dependencies and the files needed to start the API.
+
 ## Run with Docker Compose
 
 Copy the example environment file and set a private password in `.env`:
