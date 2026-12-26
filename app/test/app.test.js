@@ -90,7 +90,3 @@ test("POST /notes rejects missing fields", async () => {
     });
   });
 });
-
-test("CI failure demo", () => {
-  assert.equal(1, 2);
-});
